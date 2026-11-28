@@ -55,7 +55,7 @@ disable_monitor() {
 # disable all monitors except the selected one
 check_if_only_one_monitor "${connected}"
 # used trap to avoid issue on rofi exit
-selected_monitor=$(echo -e "${monitors}" | rofi -dmenu -p "Select Monitor" -l "$(wc -l <<<"${monitors}")" -theme-str 'window { width: 15%; }' | awk $'{print $NF}')
+selected_monitor=$(echo -e "${monitors}" | rofi -dmenu -i -p "Select Monitor" -l "$(wc -l <<<"${monitors}")" -theme-str 'window { width: 15%; }' | awk $'{print $NF}')
 trap 'disable_monitor "${selected_monitor}"' EXIT
 
 # kill all rofi instances
