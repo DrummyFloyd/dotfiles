@@ -48,11 +48,6 @@
 [url "git@gitlab.com:"]
   insteadOf = https://gitlab.com/
 
-{{- /* Machine-local, unmanaged overrides (per-folder includeIf...); missing file is ignored by git */}}
-
-[include]
-  path = {{ .chezmoi.homeDir }}/.config/gitconfig/local
-
 {{- if .isPersonal }}
 
 [include]
@@ -64,3 +59,8 @@
 [includeIf "gitdir:{{ .chezmoi.homeDir }}/Documents/Work/**"]
   path = {{ .chezmoi.homeDir }}/.config/gitconfig/work
 {{- end }}
+
+{{- /* Machine-local, unmanaged overrides (per-folder includeIf...); must stay LAST so it wins (git: last value wins); missing file is ignored by git */}}
+
+[include]
+  path = {{ .chezmoi.homeDir }}/.config/gitconfig/local
