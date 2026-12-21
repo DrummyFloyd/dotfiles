@@ -5,7 +5,7 @@
 usage = "latest"
 
 [settings]
-{{ if .isArch }}
+{{ if or .isArch .isDarwin }}
   trusted_config_paths = [
   '~/.config/mise/config.toml',
   '~/.config/mise/conf.d/toolschain.toml'
