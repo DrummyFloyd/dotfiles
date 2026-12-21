@@ -30,3 +30,6 @@ Pictures/Backgrounds/wano-tree.jpg
 
 # Zen imports the palette by absolute path
 .config/zen/chrome/zen-palette.css
+
+# per-folder work identity now lives in the unmanaged gitconfig/local
+.config/gitconfig/work
