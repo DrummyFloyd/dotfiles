@@ -16,8 +16,7 @@
 .local/share/applications/**
 .local/share/applications/
 
-# mise: toolschain only, like arch
-.config/mise/conf.d/devops.toml
+# mise: toolschain + devops (system tools come from brew)
 .config/mise/conf.d/system.toml
 
 {{- $listToIgnore := list
