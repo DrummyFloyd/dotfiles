@@ -48,6 +48,11 @@
 [url "git@gitlab.com:"]
   insteadOf = https://gitlab.com/
 
+{{- /* Machine-local, unmanaged overrides (per-folder includeIf...); missing file is ignored by git */}}
+
+[include]
+  path = {{ .chezmoi.homeDir }}/.config/gitconfig/local
+
 {{- if .isPersonal }}
 
 [include]
