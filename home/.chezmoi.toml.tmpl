@@ -5,10 +5,16 @@
 
 {{- /* COMPUTED VARS */ -}}
 {{- $machineType := .chezmoi.os -}}
-{{- $osName := .chezmoi.osRelease.id -}}
-{{- $isWsl := and .chezmoi.kernel.osrelease (.chezmoi.kernel.osrelease | lower | contains "microsoft") -}}
-{{- $isArch := eq .chezmoi.osRelease.id "arch" -}}
-{{- $isUbuntu := eq .chezmoi.osRelease.id "ubuntu" -}}
+{{- $isDarwin := eq .chezmoi.os "darwin" -}}
+{{- /* INFO: osRelease and kernel only exist on linux */ -}}
+{{- $osName := "darwin" -}}
+{{- $isWsl := false -}}
+{{- if not $isDarwin -}}
+{{- $osName = .chezmoi.osRelease.id -}}
+{{- $isWsl = and .chezmoi.kernel.osrelease (.chezmoi.kernel.osrelease | lower | contains "microsoft") -}}
+{{- end -}}
+{{- $isArch := eq $osName "arch" -}}
+{{- $isUbuntu := eq $osName "ubuntu" -}}
 
 {{- /* PROMPTS */ -}}
 {{- writeToStdout "🌟 Chezmoi configuration 🌟\n" -}}
@@ -42,8 +48,9 @@
   isArch = {{ $isArch }}
   isUbuntu = {{ $isUbuntu }}
   isWsl = {{ $isWsl }}
+  isDarwin = {{ $isDarwin }}
   machineType = {{ .chezmoi.os | quote }}
-  osName = {{ .chezmoi.osRelease.id | quote }}
+  osName = {{ $osName | quote }}
 
 [data.bitwarden]
   email = {{ $bitwardenEmail | quote }}

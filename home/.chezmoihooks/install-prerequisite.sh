@@ -7,8 +7,12 @@
 # shellcheck source=../.chezmoitemplates/utils
 source "${CHEZMOI_SOURCE_DIR?}/.chezmoitemplates/utils"
 
-# shellcheck disable=SC1091
-OS_ID=$(. /etc/os-release && echo "${ID}")
+if [[ "$(uname -s)" == "Darwin" ]]; then
+  OS_ID=darwin
+else
+  # shellcheck disable=SC1091
+  OS_ID=$(. /etc/os-release && echo "${ID}")
+fi
 
 UBUNTU_PACKAGES=(
   curl
@@ -49,6 +53,22 @@ install_missing_pacman_packages() {
   if [[ ${#missing[@]} -gt 0 ]]; then
     log_task "Installing missing packages: ${missing[*]}"
     sudo pacman -Syu --needed "${missing[@]}"
+  fi
+}
+
+install_missing_brew_packages() {
+  if ! command -v brew &>/dev/null; then
+    error "Homebrew is required, install it from https://brew.sh"
+  fi
+
+  local missing=()
+  for pkg in git rbw pinentry-mac; do
+    brew list --formula "${pkg}" &>/dev/null || missing+=("${pkg}")
+  done
+
+  if [[ ${#missing[@]} -gt 0 ]]; then
+    log_task "Installing missing packages: ${missing[*]}"
+    brew install "${missing[@]}"
   fi
 }
 
@@ -113,7 +133,11 @@ configure_rbw() {
   if [[ -n "${server}" ]]; then
     rbw_config_ensure base_url "${server}"
   fi
-  rbw_config_ensure pinentry pinentry-tty
+  if [[ "${OS_ID}" == "darwin" ]]; then
+    rbw_config_ensure pinentry pinentry-mac
+  else
+    rbw_config_ensure pinentry pinentry-tty
+  fi
 }
 
 case "${OS_ID}" in
@@ -125,6 +149,10 @@ case "${OS_ID}" in
   arch)
     install_missing_pacman_packages
     install_yay
+    configure_rbw "$@"
+    ;;
+  darwin)
+    install_missing_brew_packages
     configure_rbw "$@"
     ;;
   *)

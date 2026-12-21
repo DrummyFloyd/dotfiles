@@ -10,6 +10,12 @@ usage = "latest"
   '~/.config/mise/config.toml',
   '~/.config/mise/conf.d/toolschain.toml'
   ]
+{{ else if .isDarwin }}
+trusted_config_paths = [
+  '~/.config/mise/config.toml',
+  '~/.config/mise/conf.d/devops.toml',
+  '~/.config/mise/conf.d/toolschain.toml'
+]
 {{ else }}
 trusted_config_paths = [
   '~/.config/mise/config.toml',

@@ -1,0 +1,48 @@
+{{- /*
+  vim:ft=gotmpl:
+*/ -}}
+
+# macOS baseline: git, nvim, mise, zsh, kitty, rbw. No gpg, no linux desktop, no system packages.
+.gnupg/
+.gnupg/**
+.chezmoiscripts/*-on-linux.sh
+.chezmoiscripts/*-on-arch.sh
+.chezmoiscripts/*-on-ubuntu.sh
+.chezmoiscripts/*-on-windows.sh
+
+# only what the git alias `pclone` needs
+.local/bin/scripts/**
+!.local/bin/scripts/organize-git-clone
+.local/share/applications/**
+.local/share/applications/
+
+# mise: toolschain + devops (system tools come from brew)
+.config/mise/conf.d/system.toml
+
+{{- $listToIgnore := list
+  "dunst"
+  "environment.d"
+  "fcitx5"
+  "ghostty"
+  "gtk-3.0"
+  "gtk-4.0"
+  "hypr"
+  "icons"
+  "matugen"
+  "organize"
+  "pacman"
+  "rofi"
+  "rootmoi"
+  "systemd"
+  "themes"
+  "uwsm"
+  "waybar"
+  "wlogout"
+  "yay"
+  "ZapZap"
+  "zen"
+}}
+{{ range $listToIgnore }}
+.config/{{ . }}/
+.config/{{ . }}/**
+{{ end }}

@@ -7,7 +7,7 @@
   signingkey = 20AC86EE49130589
 
 [commit]
-	gpgsign = true
+	gpgsign = {{ not .isDarwin }}
 
 [core]
   sshCommand = ssh -i ~/.ssh/id_ed25519_personal -F /dev/null

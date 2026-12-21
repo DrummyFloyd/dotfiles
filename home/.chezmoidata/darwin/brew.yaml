@@ -1,0 +1,19 @@
+darwin:
+  brew:
+    - bat
+    - eza
+    - fd
+    - fzf
+    - git
+    - git-delta
+    - jq
+    - lazygit
+    - mise
+    - neovim
+    - pinentry-mac
+    - rbw
+    - ripgrep
+    - zsh
+  brewCasks:
+    - font-fira-code-nerd-font
+    - kitty

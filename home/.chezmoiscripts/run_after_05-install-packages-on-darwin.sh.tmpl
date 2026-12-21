@@ -1,0 +1,39 @@
+{{- /*
+  vim:ft=bash.gotmpl:
+*/ -}}
+#!/usr/bin/env bash
+
+{{ template "utils" }}
+
+# INFO: only installs what is missing, brew is a bootstrap prerequisite (see install-prerequisite.sh)
+FORMULAE=(
+{{- range .darwin.brew }}
+  {{ . | quote }}
+{{- end }}
+)
+CASKS=(
+{{- range .darwin.brewCasks }}
+  {{ . | quote }}
+{{- end }}
+)
+
+INSTALLED_FORMULAE=$(brew list --formula -1)
+INSTALLED_CASKS=$(brew list --cask -1)
+
+MISSING_FORMULAE=()
+for pkg in "${FORMULAE[@]}"; do
+  grep -qxF "${pkg}" <<<"${INSTALLED_FORMULAE}" || MISSING_FORMULAE+=("${pkg}")
+done
+MISSING_CASKS=()
+for pkg in "${CASKS[@]}"; do
+  grep -qxF "${pkg}" <<<"${INSTALLED_CASKS}" || MISSING_CASKS+=("${pkg}")
+done
+
+if [[ ${#MISSING_FORMULAE[@]} -gt 0 ]]; then
+  log_task "Installing missing formulae: ${MISSING_FORMULAE[*]}"
+  brew install "${MISSING_FORMULAE[@]}"
+fi
+if [[ ${#MISSING_CASKS[@]} -gt 0 ]]; then
+  log_task "Installing missing casks: ${MISSING_CASKS[*]}"
+  brew install --cask "${MISSING_CASKS[@]}"
+fi
