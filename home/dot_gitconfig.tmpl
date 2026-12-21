@@ -54,12 +54,6 @@
   path = {{ .chezmoi.homeDir }}/.config/gitconfig/personal
 {{- end }}
 
-{{- if .isWork }}
-
-[includeIf "gitdir:{{ .chezmoi.homeDir }}/Documents/Work/**"]
-  path = {{ .chezmoi.homeDir }}/.config/gitconfig/work
-{{- end }}
-
 {{- /* Machine-local, unmanaged overrides (per-folder includeIf...); must stay LAST so it wins (git: last value wins); missing file is ignored by git */}}
 
 [include]

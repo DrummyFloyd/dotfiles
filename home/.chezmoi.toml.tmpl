@@ -58,9 +58,6 @@
 {{ if $workConfig -}}
 [data.work]
   generateWorkSshKey = {{ promptBool "🔧❓Generate new sshKey [Y/n]" true -}}
-  email = {{ promptStringOnce . "work.email" "📧❓Gitconfig: Work email" | quote }}
-  username = {{ promptStringOnce . "work.username" "🧑❓Gitconfig: Work username" | quote }}
-  # gpgKey = {{ promptBool "🔐❓Gitconfig: Work gpgKey [y/N]" false}}
 {{- end }}
 
 {{- if $isWsl -}}
