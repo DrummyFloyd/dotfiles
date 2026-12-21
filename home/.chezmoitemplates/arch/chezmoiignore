@@ -4,6 +4,7 @@
 
 .chezmoiscripts/*-on-ubuntu.sh
 .chezmoiscripts/*-on-windows.sh
+.chezmoiscripts/*-on-darwin.sh
 
 
 # set by uwsm

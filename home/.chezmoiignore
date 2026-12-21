@@ -2,6 +2,8 @@
 {{ template "ubuntu/chezmoiignore" . }}
 {{ else if .isArch }}
 {{ template "arch/chezmoiignore" . }}
+{{ else if .isDarwin }}
+{{ template "darwin/chezmoiignore" . }}
 {{ end }}
 
 # common
